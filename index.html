@@ -2,32 +2,124 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>AI Content Detector UI</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Content Detector</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
+body{background:#0b1120;color:#fff;min-height:100vh}
+header{padding:24px 8%;display:flex;justify-content:space-between;border-bottom:1px solid #25334b}
+.logo{font-size:23px;font-weight:bold;color:#38bdf8}
+nav a{color:#cbd5e1;text-decoration:none;margin-left:22px}
+.hero{text-align:center;padding:65px 20px 35px}
+.hero h1{font-size:42px;margin-bottom:15px}
+.hero h1 span{color:#38bdf8}
+.hero p{color:#94a3b8;line-height:1.7}
+.container{max-width:850px;margin:25px auto;padding:20px}
+.panel{background:#172338;border:1px solid #30415b;border-radius:16px;padding:30px}
+.panel h2{margin-bottom:20px}
+textarea{width:100%;height:220px;background:#0b1120;border:1px solid #40516b;border-radius:10px;padding:18px;color:white;font-size:16px;resize:vertical;outline:none}
+textarea:focus{border-color:#38bdf8}
+.controls{display:flex;justify-content:space-between;align-items:center;margin-top:18px;gap:15px}
+small{color:#94a3b8}
+button{background:#0284c7;color:white;border:0;border-radius:9px;padding:14px 25px;font-weight:bold;font-size:15px;cursor:pointer}
+button:hover{background:#0369a1}
+button:disabled{opacity:.6}
+.result{display:none;margin-top:25px;background:#0b1120;border:1px solid #334155;padding:24px;border-radius:12px}
+.result h3{color:#38bdf8;margin-bottom:15px}
+.bar{height:12px;background:#334155;border-radius:20px;margin:15px 0;overflow:hidden}
+#fill{height:100%;width:0;background:#38bdf8;transition:width 1s}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:25px}
+.feature{background:#172338;border:1px solid #30415b;padding:22px;border-radius:12px;text-align:center}
+.feature h3{color:#38bdf8;margin-bottom:10px}
+.feature p{color:#94a3b8;font-size:14px;line-height:1.6}
+footer{text-align:center;color:#64748b;padding:35px}
+@media(max-width:650px){nav{display:none}.hero h1{font-size:30px}.features{grid-template-columns:1fr}.controls{flex-direction:column;align-items:stretch}button{width:100%}}
+</style>
 </head>
 <body>
-<main>
-<h1>AI Content Detector</h1>
-<!-- ACDU-2: Text input area & word counter -->
-<!-- ACDU-3: Clear text & file upload buttons -->
-<!-- ACDU-4: Detect button & loading state -->
-<--  ACDU-4فاصل بدایة مھمة --!>
-<section id="acdu-4-scan-action" aria-label=">"زر فحص المحتوى وحالة التحمیل
-<button id="scanBtn"> type="button">Scan content</button>
-<p id="loadingStatus"> style="display: none;">Scanning content ...</p>
-<script>
-const scanBtn = document.getElementById("scanBtn");
-const loadingStatus = document.getElementById("loadingStatus");
-scanBtn.addEventListener("click", () => {
-loadingStatus.style.display = "block";
-scanBtn.disabled = true;
-scanBtn.textContent = "scanning.."});
-</script>
+
+<header>
+<div class="logo">AI Detector</div>
+<nav>
+<a href="#">Home</a>
+<a href="#detector">Detector</a>
+<a href="#features">Features</a>
+</nav>
+</header>
+
+<section class="hero">
+<h1>AI Content <span>Detector</span></h1>
+<p>Discover whether your text may be AI-generated or human-written.<br>Simple, fast and intelligent content analysis.</p>
 </section>
-<--  ACDU-4فاصل نھایة مھمة --!>
-<!-- ACDU-5: Result card & AI probability -->
+
+<main class="container">
+<section class="panel" id="detector">
+<h2>Analyze Your Content</h2>
+<textarea id="content" placeholder="Paste your text here to check for AI-generated content..."></textarea>
+<div class="controls">
+<small id="count">0 words</small>
+<button id="analyze" onclick="analyzeText()">Analyze Content →</button>
+</div>
+
+<div class="result" id="result">
+<h3>Analysis Results</h3>
+<p id="status"></p>
+<div class="bar"><div id="fill"></div></div>
+<p id="score"></p>
+<p id="description" style="color:#94a3b8;margin-top:12px"></p>
+</div>
+</section>
+
+<section class="features" id="features">
+<div class="feature">
+<h3>AI Detection</h3>
+<p>Examine text for patterns associated with AI-generated content.</p>
+</div>
+<div class="feature">
+<h3>Fast Analysis</h3>
+<p>A simple interface designed for quick content checking.</p>
+</div>
+<div class="feature">
+<h3>Easy Results</h3>
+<p>Understand your analysis through clear visual results.</p>
+</div>
+</section>
 </main>
+
+<footer>© 2026 AI Content Detector | Graduation Project</footer>
+
+<script>
+const content=document.getElementById("content");
+content.addEventListener("input",()=>{
+let words=content.value.trim()?content.value.trim().split(/\s+/).length:0;
+document.getElementById("count").textContent=words+" words";
+});
+
+function analyzeText(){
+if(!content.value.trim()){
+alert("Please enter some text first!");
+return;
+}
+const btn=document.getElementById("analyze");
+btn.disabled=true;
+btn.textContent="Analyzing...";
+document.getElementById("result").style.display="block";
+document.getElementById("status").textContent="Analyzing content...";
+document.getElementById("description").textContent="Please wait...";
+
+setTimeout(()=>{
+let score=Math.floor(Math.random()*101);
+document.getElementById("status").textContent=
+score>=50?"Possible AI-generated content":"Possible Human-written content";
+document.getElementById("score").textContent="Demo AI Score: "+score+"%";
+document.getElementById("fill").style.width=score+"%";
+document.getElementById("description").textContent=
+"This is a demonstration result, not a real AI detection. A trained AI detection model is required for accurate analysis.";
+btn.disabled=false;
+btn.textContent="Analyze Content →";
+},1200);
+}
+</script>
 </body>
 </html>
-Page 1 of 1 ACDU-1 • index.html
