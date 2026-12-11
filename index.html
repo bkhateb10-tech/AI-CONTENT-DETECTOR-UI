@@ -12,6 +12,20 @@
 <!-- ACDU-2: Text input area & word counter -->
 <!-- ACDU-3: Clear text & file upload buttons -->
 <!-- ACDU-4: Detect button & loading state -->
+<--  ACDU-4فاصل بدایة مھمة --!>
+<section id="acdu-4-scan-action" aria-label=">"زر فحص المحتوى وحالة التحمیل
+<button id="scanBtn"> type="button">Scan content</button>
+<p id="loadingStatus"> style="display: none;">Scanning content ...</p>
+<script>
+const scanBtn = document.getElementById("scanBtn");
+const loadingStatus = document.getElementById("loadingStatus");
+scanBtn.addEventListener("click", () => {
+loadingStatus.style.display = "block";
+scanBtn.disabled = true;
+scanBtn.textContent = "scanning.."});
+</script>
+</section>
+<--  ACDU-4فاصل نھایة مھمة --!>
 <!-- ACDU-5: Result card & AI probability -->
 </main>
 </body>
